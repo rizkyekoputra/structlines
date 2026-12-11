@@ -78,6 +78,39 @@ fixed, err := structlines.Fix("x.go", src, nil)   // rewritten, gofmt-formatted 
 
 The third argument is a `structlines.Lines` func that says which line numbers count as changed.
 
+## Use as a golangci-lint plugin
+
+The `plugin` package registers `structlines` as a [module plugin](https://golangci-lint.run/docs/plugins/module-plugins/):
+
+```yaml
+# .custom-gcl.yml
+version: v2.13.2
+plugins:
+  - module: 'github.com/rizkyekoputra/structlines'
+    import: 'github.com/rizkyekoputra/structlines/plugin'
+    version: v0.1.0
+```
+
+```yaml
+# .golangci.yml
+version: "2"
+linters:
+  default: none
+  enable:
+    - structlines
+  settings:
+    custom:
+      structlines:
+        type: module
+        description: Keep one field per line in keyed struct literals.
+```
+
+Then run `golangci-lint custom` and use the resulting `./custom-gcl` binary. golangci-lint's `--new-from-rev` limits the check to changed code, as `-base` does for the command.
+
+## AI usage
+
+This tool was written with the help of an AI assistant (Claude Code). The author reviewed the code and the tests and is responsible for them.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
