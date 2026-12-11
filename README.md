@@ -19,6 +19,19 @@ srv := &http.Server{
 }
 ```
 
+A short literal is flagged too, which a line-length tool such as `golines` would leave alone:
+
+```go
+// before
+var policy = retry{Attempts: 3, Delay: time.Second}
+
+// after
+var policy = retry{
+	Attempts: 3,
+	Delay:    time.Second,
+}
+```
+
 ## Install
 
 ```sh
